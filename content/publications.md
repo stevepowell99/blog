@@ -1,6 +1,6 @@
 ---
 title: Publications
-date: 2026-11-27
+date: 2026-12-04
 description: Journal articles, book chapters, reports and conference papers by Steve Powell.
 ---
 
@@ -111,6 +111,7 @@ See also my [Google Scholar profile](https://scholar.google.com/citations?user=X
 
 ## Conference papers and presentations
 
+- **Powell, S.** (2027). Who decides? Power in your partnerships, and how to hear every partner in a meeting. South West International Development Network (SWIDN) Annual Conference 2027.
 - **Powell, S.** (2027). [Reflexive, but nobody home: An AI agent analyses 48 interviews on its own](https://www.bath.ac.uk/events/qrs-2027-making-meaning-interpreting-the-qualitative-world/). Qualitative Research Symposium 2027, University of Bath.
 - **Powell, S.**, James, M., & Copestake, J. (2027). [Keep the “because”: When qualitative projects should code causal claims not themes](https://www.bath.ac.uk/events/qrs-2027-making-meaning-interpreting-the-qualitative-world/). Qualitative Research Symposium 2027, University of Bath.
 - Ferretti, S., & **Powell, S.** (2026). Interrogating evaluation: A live experiment and conversation, with a little help from AI. European Evaluation Society 2026 Conference.
