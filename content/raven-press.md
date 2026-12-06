@@ -16,6 +16,11 @@ A few things that survived, mostly our own publicity:
 </figure>
 
 <figure style="margin:0">
+<a href="/static/img/raven/daily-express-1966.jpg"><img src="/static/img/raven/daily-express-1966.jpg" alt="Black and white photograph of the glass front of the Daily Express building on Great Ancoats Street, with people on the pavement outside" style="width:100%"></a>
+<figcaption>The Daily Express building on Great Ancoats Street, here in 1966: we faced each other across the road. Photo: <a href="https://commons.wikimedia.org/wiki/File:Express_Newspapers_building,_Manchester_%E2%80%93_1966_-_geograph.org.uk_-_6723233.jpg">Alan Murray-Rust</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>.</figcaption>
+</figure>
+
+<figure style="margin:0">
 <a href="/static/img/raven/raven-10.jpg"><img src="/static/img/raven/raven-10.jpg" alt="Newspaper cutting headed The workers are taking over, with a photograph of the Raven Press team outside the shop" style="width:100%"></a>
 <figcaption>"The workers are taking over": a local paper on Greater Manchester's workers' co-operatives, with the Raven Press team outside the Great Ancoats Street premises.</figcaption>
 </figure>
