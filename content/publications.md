@@ -1,6 +1,6 @@
 ---
 title: Publications
-date: 2026-12-04
+date: 2026-12-06
 description: Journal articles, book chapters, reports and conference papers by Steve Powell.
 ---
 
@@ -50,6 +50,7 @@ See also my [Google Scholar profile](https://scholar.google.com/citations?user=X
 
 ## Books, edited volumes, reports and thesis
 
+- Engelhardt, J., & **Powell, S.** (2026). [Everyone Counts: Volunteering: Local action, global impact](https://data-api.ifrc.org/documents/noiso/EveryoneCounts2026_Volunteering_Local_Action_Global_Impact_EN%281%29.pdf). International Federation of Red Cross and Red Crescent Societies.
 - Cabral, G., Copestake, J., & **Powell, S.** (2025). [Using AI to facilitate feedback on the learning experiences of doctoral students](https://garden.causalmap.app/dprp). Causal Map Garden.
 - Britt, H., **Powell, S.**, & Caldas Cabral, G. (2025). [Strengthening Outcome Harvesting with AI-assisted causal mapping](https://5a867cea-2d96-4383-acf1-7bc3d406cdeb.usrfiles.com/ugd/5a867c_ad000813c80747baa85c7bd5ffaf0442.pdf). Causal Pathways Initiative.
 - **Powell, S.** (2024). [Everyone Counts: Special edition mid-term review of Strategy 2030](https://www.ifrc.org/sites/default/files/2024-10/Everyone%20Counts_Special%20Edition%20Mid-Term%20Review%20of%20Strategy%202030_English.pdf). International Federation of Red Cross and Red Crescent Societies.
