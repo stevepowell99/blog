@@ -12,6 +12,7 @@ const sectionExplorerOptions = {
       "news",
       "projects",
       "publications",
+      "everyone-counts",
       "causal-mapping",
       "ai-and-evaluation",
       "qualia",
