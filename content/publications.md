@@ -58,6 +58,7 @@ See also my [Google Scholar profile](https://scholar.google.com/citations?user=X
 - **Powell, S.**, & Causal Map Ltd. (2021). [Guide to Causal Mapping](https://guide.causalmap.app/).
 - **Powell, S.** (2020). [Federation-wide Meta evaluation of Nepal Earthquake Response](https://www.ifrc.org/media/13554). IFRC.
 - **Powell, S.** (2019). [Everyone Counts: May 2019 issue](https://alnap.org/help-library/resources/everyone-counts-may-2019-issue/). International Federation of Red Cross and Red Crescent Societies.
+- **Powell, S.** (2018). [Everyone Counts: March 2018 issue](https://web.archive.org/web/20200921134546/https://media.ifrc.org/ifrc/document/everyone-counts-2018/). International Federation of Red Cross and Red Crescent Societies.
 - **Powell, S.** (2018). [GYA Impact Assessment](https://globalyoungacademy.net/wp-content/uploads/2019/04/GYA-Impact-Analysis-2018_Final.pdf). Global Young Academy.
 - **Powell, S.** (2017). [Ebola synthesis reference document](https://www.researchgate.net/publication/321490161). IFRC.
 - **Powell, S.** (2016). [Early warning, early action: the first and last mile](https://www.researchgate.net/publication/315488604).

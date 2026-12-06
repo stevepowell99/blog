@@ -92,7 +92,9 @@ I was based in Sarajevo from 1997 to 2017 and did a lot of research in Bosnia an
 
 I have worked in about 35 countries, mainly South-East Europe, South and South-East Asia and the Pacific, and sub-Saharan Africa, on topics from disaster response in Haiti and psychosocial programming after the 2004 tsunami to social capital in the former Soviet Union and counting stray dogs in Sarajevo. As a freelancer I often worked for international development and disaster recovery programmes, including several years as Lead Researcher and Statistician on the IFRC [Everyone Counts](everyone-counts) global reports.
 
-My academic research was mainly in clinical psychology after war, covering post-traumatic stress disorder and [post-traumatic growth](https://doi.org/10.1002/jclp.10117), mostly with colleagues in Sarajevo and Munich, especially [Maria Hagl](http://lmu-munich.academia.edu/MariaHagl). My [PhD](https://eprints.mdx.ac.uk/8402/1/StephenPowellPhD.pdf) sums that up. I studied philosophy, maths and psychology.
+My academic research was mainly in clinical psychology after war, covering post-traumatic stress disorder and [post-traumatic growth](https://doi.org/10.1002/jclp.10117), mostly with colleagues in Sarajevo and Munich, especially [Maria Hagl](http://lmu-munich.academia.edu/MariaHagl). My [PhD](https://eprints.mdx.ac.uk/8402/1/StephenPowellPhD.pdf) sums that up.
+
+I studied psychology at the LMU in Munich, and before that, philosophy and maths at the University of Manchester. In Manchester I also co-founded [Raven Press](raven-press), a printing workers' co-operative.
 
 Now I live in Clevedon, near Bristol.
 
