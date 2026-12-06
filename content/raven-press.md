@@ -4,7 +4,7 @@ date: 2026-12-06
 description: Raven Press, the Manchester printing workers' co-operative I co-founded.
 ---
 
-Before research and evaluation, I co-founded Raven Press in Manchester: a printing workers' co-operative, trade-union organised, in which (as our own leaflet put it) all the workers were directors. We printed for campaigning organisations across the North West (posters, leaflets, letterheads, badges, stickers, T-shirts), with discounts for non-commercial groups and a fair amount of design and advice over a cup of coffee. We started in Great Ancoats Street and later moved to 75 Piccadilly, just before Station Approach.
+Before research and evaluation, I co-founded Raven Press in Manchester: a printing workers' co-operative in which (as our own leaflet put it) all the workers were directors. We printed for campaigning organisations across the North West (posters, leaflets, letterheads, badges, stickers, T-shirts), with discounts for non-commercial groups and a fair amount of design and advice over a cup of coffee. We started in Great Ancoats Street and later moved to 75 Piccadilly, just before Station Approach.
 
 A few things that survived, mostly our own publicity:
 
@@ -12,12 +12,12 @@ A few things that survived, mostly our own publicity:
 
 <figure style="margin:0">
 <a href="/static/img/raven/raven-01.jpg"><img src="/static/img/raven/raven-01.jpg" alt="Black and white photograph of the Raven shopfront in a row of shops, with a car parked outside" style="width:100%"></a>
-<figcaption>The shopfront, between a newsagent and The Upper Crust.</figcaption>
+<figcaption>The shopfront, between a newsagent and The Upper Crust. I cut the "raven" lettering on the fascia by hand, and this very image became the source of the Raven logo on the rest of our material.</figcaption>
 </figure>
 
 <figure style="margin:0">
 <a href="/static/img/raven/raven-10.jpg"><img src="/static/img/raven/raven-10.jpg" alt="Newspaper cutting headed The workers are taking over, with a photograph of the Raven Press team outside the shop" style="width:100%"></a>
-<figcaption>"The workers are taking over": a local paper on Greater Manchester's workers' co-operatives, with the Raven Press team outside the Great Ancoats Street premises. I was 22.</figcaption>
+<figcaption>"The workers are taking over": a local paper on Greater Manchester's workers' co-operatives, with the Raven Press team outside the Great Ancoats Street premises.</figcaption>
 </figure>
 
 <figure style="margin:0">
