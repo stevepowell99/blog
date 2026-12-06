@@ -8,7 +8,7 @@ description: Journal articles, book chapters, reports and conference papers by S
 
 Papers, chapters, reports and talks, from the clinical psychology research of the Sarajevo years, through the proMENTE research reports, to recent work on causal mapping and AI. Where a copy is online, the title links to it.
 
-See also my [Google Scholar profile](https://scholar.google.com/citations?user=XInmbOkAAAAJ&hl=en) and the [Causal Map Garden bibliography](https://garden.causalmap.app/bibliography/).
+See also my [Google Scholar profile](https://scholar.google.com/citations?user=XInmbOkAAAAJ&hl=en) and the [Causal Map Garden bibliography](https://garden.causalmap.app/bibliography/). The IFRC Everyone Counts reports, with their covers, are on the [Everyone Counts](everyone-counts) page.
 
 ## Journal articles
 
