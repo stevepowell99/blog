@@ -1,6 +1,6 @@
 ---
 title: Publications
-date: 2026-12-06
+date: 2026-12-10
 description: Journal articles, book chapters, reports and conference papers by Steve Powell.
 ---
 
@@ -116,6 +116,7 @@ See also my [Google Scholar profile](https://scholar.google.com/citations?user=X
 - **Powell, S.** (2027). Who decides? Power in your partnerships, and how to hear every partner in a meeting. South West International Development Network (SWIDN) Annual Conference 2027.
 - **Powell, S.** (2027). [Reflexive, but nobody home: An AI agent analyses 48 interviews on its own](https://www.bath.ac.uk/events/qrs-2027-making-meaning-interpreting-the-qualitative-world/). Qualitative Research Symposium 2027, University of Bath.
 - **Powell, S.**, James, M., & Copestake, J. (2027). [Keep the “because”: When qualitative projects should code causal claims not themes](https://www.bath.ac.uk/events/qrs-2027-making-meaning-interpreting-the-qualitative-world/). Qualitative Research Symposium 2027, University of Bath.
+- Caldas Cabral, G., & **Powell, S.** (2026). Mapeamento causal assistido por IA para avaliação inclusiva: Ouvindo em escala. RBMA 2026.
 - Ferretti, S., & **Powell, S.** (2026). Interrogating evaluation: A live experiment and conversation, with a little help from AI. European Evaluation Society 2026 Conference.
 - **Powell, S.**, & Remnant, F. (2026). Non-mosquitoes do not cause non-mosquito bites. European Evaluation Society 2026 Conference.
 - **Powell, S.** (2026). Lonely in London: A qualitative analysis written entirely by an AI which iteratively edited its own instructions. AIAgents4Qual 2026.
@@ -134,6 +135,7 @@ See also my [Google Scholar profile](https://scholar.google.com/citations?user=X
 - **Powell, S.**, Remnant, F., & Caldas Cabral, G. (2024). Causal mapping with simple tools. European Evaluation Society 15th Biennial Conference.
 - **Powell, S.**, & Rassmann, K. (2024). Automated interviewing with Qualia. European Evaluation Society 15th Biennial Conference.
 - **Powell, S.**, & Britt, H. (2024). Causal mapping for OH analysis. European Evaluation Society 15th Biennial Conference.
+- **Powell, S.**, & Britt, H. (2023). Using Causal Mapping to combine and visualize causal pathways within Outcome Harvesting interviews. American Evaluation Association Conference (Evaluation 2023).
 - **Powell, S.** (2023). A simple web app for eliciting composite causal maps from multiple respondents. COMPTEXT 2023, University of Strathclyde.
 - **Powell, S.** (2023). Capturing changes in causal stories over time. COMPTEXT 2023, University of Strathclyde.
 - **Powell, S.** (2023). Automated causal interviews with StorySurvey: Do they work? Do we want them?. UK Evaluation Society Conference 2023.

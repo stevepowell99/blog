@@ -1,6 +1,6 @@
 ---
 title: Everyone Counts
-date: 2026-12-06
+date: 2026-12-10
 description: The IFRC Everyone Counts reports I wrote or analysed.
 ---
 
