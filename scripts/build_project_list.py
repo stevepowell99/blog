@@ -454,7 +454,7 @@ def load_promente_xlsx(path):
 
 def load_cm(path):
     out = []
-    talks = []
+    # Talks and training rows, not client projects; formal talks are on pogol.net/publications.
     talk_clients = {
         "ees", "aea 2024 (indianapolis): introduct", "causal pathways initiative",
         "uk evaluation society webinars", "uk development studies association",
@@ -467,9 +467,9 @@ def load_cm(path):
             if not client_raw and not title:
                 continue
             low = client_raw.lower()
-            if low in ("internal",):
-                continue  # in-house R&D, not client work
-            work = clean_work(title or desc, client_raw, "")
+            if low in ("internal",) or low in talk_clients:
+                continue  # in-house R&D, talks and training: not client work
+            work =clean_work(title or desc, client_raw, "")
             if not work:
                 work = "Causal mapping"
             years = year_str(row.get("start_year"), row.get("end_year"))
@@ -477,16 +477,12 @@ def load_cm(path):
             sectors, methods = assign_themes(blob)
             if "causal mapping" not in methods:
                 methods.append("causal mapping")
-            if low in talk_clients:
-                talks.append(Project(canon_client(client_raw) or client_raw, work, years,
-                                     BUCKET_CM, sectors, methods, extract_url(desc, title)))
-                continue
             client = canon_client(client_raw)
             if not client:
                 continue
             out.append(Project(client, work, years, BUCKET_CM, sectors, methods,
                                extract_url(desc, title, row.get("urls", ""))))
-    return out, talks
+    return out
 
 
 def dedupe(projects):
@@ -582,7 +578,7 @@ def esc(s):
     return (s or "").replace("|", "\\|")
 
 
-def render(all_projects, talks):
+def render(all_projects):
     by_sector = defaultdict(list)
     for p in all_projects:
         by_sector[primary_sector(p)].append(p)
@@ -663,18 +659,6 @@ def render(all_projects, talks):
             lines.append(f"| {esc(p.client)} | {work} | {p.years} | {p.source} |")
         lines.append("")
 
-    if talks:
-        lines.append("## Selected talks, training and conference sessions")
-        lines.append("")
-        lines.append("| Event | Contribution | Years |")
-        lines.append("| --- | --- | --- |")
-        for p in sorted(talks, key=sort_year_desc):
-            work = esc(p.work)
-            if p.url:
-                work = f"[{work}]({p.url})"
-            lines.append(f"| {esc(p.client)} | {work} | {p.years} |")
-        lines.append("")
-
     return "\n".join(lines) + "\n", n_projects, n_clients, by_sector
 
 
@@ -740,14 +724,14 @@ def main():
 
     promente_a, indep = load_steve(steve_csv)
     promente_b = load_promente_xlsx(xlsx)
-    cm, talks = load_cm(cm_csv)
+    cm = load_cm(cm_csv)
 
     promente = fuzzy_dedupe(dedupe(promente_a + promente_b))
     indep = fuzzy_dedupe(dedupe(indep))
     cm = dedupe(cm)
 
     all_projects = promente + indep + cm
-    text, n_projects, n_clients, by_sector = render(all_projects, talks)
+    text, n_projects, n_clients, by_sector = render(all_projects)
 
     if args.clients_out:
         clients_out = Path(args.clients_out)
@@ -763,7 +747,6 @@ def main():
     print(f"Wrote {out}", file=sys.stderr)
     print(f"Projects: {n_projects}  Unique clients: {n_clients}", file=sys.stderr)
     print(f"  proMENTE: {len(promente)}  Independent: {len(indep)}  Causal Map Ltd: {len(cm)}", file=sys.stderr)
-    print(f"  Talks: {len(talks)}", file=sys.stderr)
     print("Theme (primary sector) breakdown:", file=sys.stderr)
     for s in SECTOR_ORDER:
         if by_sector.get(s):

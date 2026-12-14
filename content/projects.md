@@ -274,17 +274,3 @@ Work before 2019, and the IFRC Everyone Counts reports, was carried out by Steve
 | United Nations Children's Fund | Evaluation of IBHI capacity building program <br><small>evaluation</small> | 2004 | proMENTE |
 | United Nations Children's Fund / Medica | Evaluation of training project <br><small>evaluation, training and facilitation</small> | 2003 | proMENTE |
 | World Vision | CATH evaluation (conducted by Steve Powell) <br><small>evaluation</small> | 2001 | proMENTE |
-
-## Selected talks, training and conference sessions
-
-| Event | Contribution | Years |
-| --- | --- | --- |
-| UK Evaluation Society webinars | Analysing qualitative data with causal mapping, November 2025 | 2025 |
-| UK Evaluation Society webinars | AI interviews with Qualia, December 2025 | 2025 |
-| UK Development Studies Association | [Making sense of the future](https://www.causalmap.app/resources/cm-posts/dsa-2025/) | 2025 |
-| EES | EES 2024 (Rimini): "Causal Mapping with Simple Tools." Full-day professional development workshop | 2024 |
-| EES | [QuIP and causal mapping](https://europeanevaluation.org/events/quip-and-causal-mapping-training/) | 2024 |
-| Causal Pathways Initiative | [Coffee Breaks](https://www.causalpathways.org/coffeebreaks) | 2024 |
-| Causal Pathways Initiative | [Training](https://www.youtube.com/watch?v=Zy6i4v1qDZE) | 2024 |
-| Causal Pathways Initiative | [Symposium contributions](https://www.betterevaluation.org/tools-resources/causal-pathways-2023-symposium-2024-introductory-sessions) | 2024 |
-
