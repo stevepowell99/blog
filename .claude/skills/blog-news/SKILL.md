@@ -19,8 +19,10 @@ Only from these sources, and only what is already public or plainly safe to publ
 
 | Source | What to look for |
 |---|---|
-| `C:\dev\causal-map-extension` git log | user-facing features in the Causal Map app; ignore refactors, infra, prompts, tests |
-| `C:\dev\qualia-edit-multi`, `C:\dev\qualia-client-multi`, `C:\dev\qualia-deliberate` | user-facing Qualia changes, new apps, launches |
+| `C:\dev\causal-map-extension\webapp\blog\whats-new.md` | the app's public changelog, one dated entry per user-facing change: read this before the git log, which runs to thousands of commits in four months |
+| `C:\dev\qualia-edit-multi`, `C:\dev\qualia-client-multi`, `C:\dev\qsocial` (Qualia Workshops) | user-facing Qualia changes, new apps, launches; the README or recent commits say whether Workshops has launched |
+| `content/publications.md` in this repo, or Zotero My Publications | papers, chapters and talks with their dates; already public |
+| `C:\dev\causal-map-extension\rubicon\` and `C:\Users\Zoom\.claude\projects.md` (Rubicon row) | Rubicon's state |
 | `C:\dev\causalmap-zotero` releases | plugin releases worth a sentence |
 | `...\12 Papers and articles and conferences\` | accepted papers, conference dates, published articles |
 | `...\19aCMgarden\content\` | new Garden pages and working papers worth linking |
@@ -41,6 +43,14 @@ Use `git log --since=<date> --no-merges --pretty="%ad %s" --date=short`.
 Add a new `## Month Year` section directly under the intro paragraph, above the previous section. Keep the last six sections and delete anything older, so the page stays about two years long.
 
 House style applies: British English, no em dashes, no boosterism, verbs over nominalisations, no rule-of-three lists, no closing sentence that ties a bow. Run the global `style-review` skill over the new section before showing it to Steve.
+
+What Steve changed in the December 2026 draft, to get right first time:
+
+- **Give each co-author's role, lead author first.** Not "with Jutta Engelhardt and me as authors" but Jutta as lead author and Steve as senior analyst. This is a personal page, so a light self-deprecating touch fits ("yours truly").
+- **Leave out admin the reader does not need**, such as when a contract ended.
+- **Date Steve's own projects from when he started work on them, and frame them as his work in progress** ("Since September I have been working on Rubicon"), never from a release commit as if it were a product launch.
+- **Report; do not recruit.** He cut a "here is how to join" link to an event page. Link a page when it is the thing reported, not as a call to action.
+- **Upcoming events take the future tense** ("I will run").
 
 ## 5. Build, show, push
 
