@@ -14,3 +14,5 @@ In the ninth year, the trust gives 1 million to a campaign for a law on marriage
 We don't know for sure, but most likely the billionaire, like most of his peers and friends, did not support marriage equality when he was alive. But most of his peers and friends now support it.
 
 Now, in the 11th year, you are asked to evaluate whether the trust was run according to the wishes of the billionaire.
+
+Compare [[billionaire-reversed|Billionaire, reversed]], in which public opinion moves the other way.
