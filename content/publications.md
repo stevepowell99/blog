@@ -1,6 +1,6 @@
 ---
 title: Publications
-date: 2026-12-14
+date: 2026-12-22
 description: Journal articles, book chapters, reports and conference papers by Steve Powell.
 ---
 
@@ -56,7 +56,7 @@ See also my [Google Scholar profile](https://scholar.google.com/citations?user=X
 - **Powell, S.** (2024). [Everyone Counts: Special edition mid-term review of Strategy 2030](https://www.ifrc.org/sites/default/files/2024-10/Everyone%20Counts_Special%20Edition%20Mid-Term%20Review%20of%20Strategy%202030_English.pdf). International Federation of Red Cross and Red Crescent Societies.
 - **Powell, S.** (2023). [Everyone Counts COVID-19: Nobody is safe until everybody is safe](https://www.ifrc.org/sites/default/files/2023-01/2023_everyone-counts-report-covid_EN.pdf). International Federation of Red Cross and Red Crescent Societies.
 - **Powell, S.**, & Causal Map Ltd. (2021). [Guide to Causal Mapping](https://guide.causalmap.app/).
-- **Powell, S.** (2020). [Federation-wide Meta evaluation of Nepal Earthquake Response](https://www.ifrc.org/media/13554). IFRC.
+- **Powell, S.** (2020). [Federation-wide Meta evaluation of Nepal Earthquake Response](https://www.ifrc.org/evaluation/federation-wide-meta-evaluation-nepal-earthquake-response). IFRC.
 - **Powell, S.** (2019). [Everyone Counts: May 2019 issue](https://alnap.org/help-library/resources/everyone-counts-may-2019-issue/). International Federation of Red Cross and Red Crescent Societies.
 - **Powell, S.** (2018). [Everyone Counts: March 2018 issue](https://web.archive.org/web/20200921134546/https://media.ifrc.org/ifrc/document/everyone-counts-2018/). International Federation of Red Cross and Red Crescent Societies.
 - **Powell, S.** (2018). [GYA Impact Assessment](https://globalyoungacademy.net/wp-content/uploads/2019/04/GYA-Impact-Analysis-2018_Final.pdf). Global Young Academy.
