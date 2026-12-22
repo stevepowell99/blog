@@ -38,7 +38,7 @@ Work before 2019, and the IFRC Everyone Counts reports, was carried out by Steve
 | International Federation of Red Cross and Red Crescent Societies | Senior analyst - Everyone Counts Report 2026 (current engagement) | 2026 | Independent consultancy |
 | International Federation of Red Cross and Red Crescent Societies | Lead writer and senior analyst - Everyone Counts 2024 | 2024 | Independent consultancy |
 | International Committee of the Red Cross | Causal mapping <br><small>causal mapping</small> | 2023 | Causal Map Ltd |
-| International Federation of Red Cross and Red Crescent Societies | [Meta-evaluation of the 2015 Nepal Earthquake Response](http://adore.ifrc.org/Download.aspx?FileId=313302) <br><small>evaluation</small> | 2019-2020 | Independent consultancy |
+| International Federation of Red Cross and Red Crescent Societies | [Meta-evaluation of the 2015 Nepal Earthquake Response](https://www.ifrc.org/evaluation/federation-wide-meta-evaluation-nepal-earthquake-response) <br><small>evaluation</small> | 2019-2020 | Independent consultancy |
 | Norwegian Red Cross | Consultancy: quality & usability of result data | 2019 | Independent consultancy |
 | International Federation of Red Cross and Red Crescent Societies | [Lead writer & statistician - Everyone Counts 2019](https://alnap.org/help-library/resources/everyone-counts-may-2019-issue/) <br><small>survey and statistics</small> | 2018-2019 | Independent consultancy |
 | International Federation of Red Cross and Red Crescent Societies | [Consultant. Ebola synthesis reference document](https://www.researchgate.net/publication/321490161_Ebola_synthesis_reference_document) | 2017 | Independent consultancy |
