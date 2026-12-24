@@ -97,12 +97,12 @@ Work before 2019, and the IFRC Everyone Counts reports, was carried out by Steve
 | National Democratic Institute | [Kosovo. M&E Tools: Evaluating Political Party Development](https://www.researchgate.net/publication/262689791_Planning_Monitoring_and_Evaluation_PME_tools_for_Political_Party_Development?_sg=6AafCJviHsbynuhQ-5a86DcTNZkPfEiH7mJUcku7qMwmJjQIdQsId1T7EQZkWeOBZzbt6D76siGxwyl_gdLi7PWMJyJs-_gbhirFuybh.JIp_6lButYyZFHMHeeCOGSz0UXiM11no2swGB-wtmxM9PKcYV2M9sTmwJQon__jI3Lp3PgvUv4KcRhkinNsyxg) <br><small>evaluation</small> | 2011 | Independent consultancy |
 | National Democratic Institute | Nepal. Lead Evaluator. Democracy/Governance Baseline <br><small>evaluation, survey and statistics</small> | 2011 | Independent consultancy |
 | Save the Children | Research training for ombudspersons <br><small>training and facilitation</small> | 2010 | proMENTE |
-| International Commission for Missing Persons (ICMP) | Mid-term evaluation <br><small>evaluation</small> | 2010 | proMENTE |
+| International Commission on Missing Persons (ICMP) | Mid-term evaluation <br><small>evaluation</small> | 2010 | proMENTE |
 | Save the Children | Technical assistance to the South East Europe children's rights ombudspersons' network | 2010 | proMENTE |
-| International Commission for Missing Persons (ICMP) | Evaluation: International Commission on Missing Persons II <br><small>evaluation</small> | 2010 | proMENTE |
+| International Commission on Missing Persons (ICMP) | Evaluation: International Commission on Missing Persons II <br><small>evaluation</small> | 2010 | proMENTE |
 | Network of Education Policy Centres | Research project Divided Education, Divided Citizens? | 2008 | proMENTE |
 | Organization for Security and Co-operation in Europe | Research into Internal Trafficking in human beings in Bosnia and Herzegovina | 2008 | proMENTE |
-| International Commission for Missing Persons (ICMP) | Retrospective evaluation <br><small>evaluation</small> | 2008 | proMENTE |
+| International Commission on Missing Persons (ICMP) | Retrospective evaluation <br><small>evaluation</small> | 2008 | proMENTE |
 | Atos / Balkans Justice | Assessment methodology for review of CSO role in reform of B&H legal system <br><small>evaluation</small> | 2008 | proMENTE |
 | Swedish International Development Cooperation Agency (Sida) | Meta-evaluation: 6 civil society projects in Bosnia & Herzegovina using Outcome Mapping <br><small>evaluation</small> | 2007 | proMENTE |
 | Save the Children | Children speak out. What influences child trafficking. Regional project | 2006-2007 | proMENTE |
