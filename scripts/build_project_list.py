@@ -112,10 +112,10 @@ CANON = {
     "save the children norway and sav": "Save the Children",
     "save the children zimbabwe": "Save the Children",
     # German development agency
-    "giz": "Deutsche Gesellschaft fur Internationale Zusammenarbeit (GIZ)",
-    "gtz": "Deutsche Gesellschaft fur Internationale Zusammenarbeit (GIZ)",
-    "deutsche gesellschaft fur internationale zusammenarbeit": "Deutsche Gesellschaft fur Internationale Zusammenarbeit (GIZ)",
-    "deutsche gesellschaft für internationale zusammenarbeit": "Deutsche Gesellschaft fur Internationale Zusammenarbeit (GIZ)",
+    "giz": "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)",
+    "gtz": "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)",
+    "deutsche gesellschaft fur internationale zusammenarbeit": "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)",
+    "deutsche gesellschaft für internationale zusammenarbeit": "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)",
     # Bilateral donors
     "sida": "Swedish International Development Cooperation Agency (Sida)",
     "usaid": "United States Agency for International Development",
@@ -186,10 +186,71 @@ CANON = {
     "federal administration for geodetic and real property affairs  (rerp)": "Federal Administration for Geodetic and Real Property Affairs (RERP)",
     "dogs trust bh": "Dogs Trust",
     "dogs trust": "Dogs Trust",
+    # Second spellings of clients above, and offices mapped to their organisation
+    "unicef ecaro": "United Nations Children's Fund",
+    "unodc": "United Nations Office on Drugs and Crime",
+    "international commission on missing persons (icmp)": "International Commission on Missing Persons",
+    "international committee for the red cross (icrc)": "International Committee of the Red Cross",
+    "action against hunger, nepal": "Action Against Hunger",
+    "agency for clinical innovation (2025)": "Agency for Clinical Innovation",
+    "bathsdr": "Bath Social Development Research",
+    "sgain": "Bath Social Development Research",  # SGAIN is a project at Bath SDR, not a client
+    "walton foundation": "Walton Family Foundation",
+    "open society foundations - education support program": "Open Society Foundations",
+    "open society fund bih": "Open Society Foundations",
+    "roma-gadje dialogue through service initiative": "Roma-Gadje Dialogue Through Service",
+    "save the children norway and save the children alliance": "Save the Children",
+    "transkulturna psihosocijalna obrazovna fondacija (tpo)": "Transcultural Psychosocial Organisation (TPO)",
+    "caritas biskupske konferencije": "Caritas Biskupske Konferencije B&H",
+    "medica": "Medica Zenica",
+    "opportunity international canada (oic)": "Opportunity International Canada",
+    "menasp": "MENA Social Policy Network",
+    "wildeganzen": "Wilde Ganzen",
 }
 
 # Household acronyms / names left as-is (never expanded).
 KEEP_ASIS = {"bbc", "pax", "socha", "promente", "sage", "aims-einstein", "unesco"}
+
+# --- Client kinds ---------------------------------------------------------
+# What kind of organisation each client is, for the grouped list which a CV
+# copies from JobCat's profiles/clients.md. The kinds are data: one row per
+# client in JobCat's project_lists/client_types.csv (columns: client, kind).
+KIND_HEADINGS = [  # kind -> the group's heading, in the order the groups are written
+    ("international", "UN and international organisations"),
+    ("government", "Government donors and agencies"),
+    ("ngo", "INGOs and NGOs"),
+    ("research", "Universities and research bodies"),
+    ("foundation-firm", "Foundations and firms"),
+    ("other", "Other organisations"),
+]
+KIND_OMIT = "omit"  # a person, a project's name or Steve's own organisation: never listed
+KIND_CODES = {code for code, _ in KIND_HEADINGS} | {KIND_OMIT}
+KINDS_FILE = "client_types.csv"
+
+
+def client_key(name: str) -> str:
+    """The one spelling in which client names are compared with the kinds file."""
+    return re.sub(r"\s+", " ", name or "").strip().lower()
+
+
+def kind_code(value: str) -> str:
+    """The one spelling in which kinds are compared."""
+    return (value or "").strip().lower()
+
+
+def load_kinds(path):
+    """client_types.csv -> {client_key: kind}. A kind outside KIND_CODES stops the build."""
+    kinds = {}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for n, row in enumerate(csv.DictReader(f), start=2):
+            name, kind = client_key(row.get("client")), kind_code(row.get("kind"))
+            if not name:
+                continue
+            if kind not in KIND_CODES:
+                sys.exit(f"{path}, line {n}: kind {row.get('kind')!r} for {row.get('client')!r} "
+                         f"is not one of: {', '.join(sorted(KIND_CODES))}")
+            kinds[name] = kind
+    return kinds
 
 
 def _strip_junk(s: str) -> str:
@@ -407,16 +468,21 @@ def dedupe_key(client, work):
     return (client.lower(), w)
 
 
+# Ids of the rows of steve_powell_projects.csv that load_steve() leaves out because
+# their client column is empty or unusable. clients.md names them, so that a row
+# with a malformed client column is seen there and its project is not lost unnoticed.
+LEFT_OUT = []
+
+
 def load_steve(path):
     promente, indep = [], []
     with open(path, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             typ = row.get("type", "")
             client_raw = row.get("client", "")
-            if is_noise_client(client_raw):
-                continue
-            client = canon_client(client_raw)
+            client = "" if is_noise_client(client_raw) else canon_client(client_raw)
             if not client:
+                LEFT_OUT.append(row.get("id") or "?")
                 continue
             work = clean_work(row.get("title", ""), client_raw, row.get("location", ""))
             if len(work) < 4:
@@ -662,7 +728,49 @@ def render(all_projects):
     return "\n".join(lines) + "\n", n_projects, n_clients, by_sector
 
 
-def render_clients(promente, indep, cm):
+def render_client_groups(projects, kinds):
+    """The grouped list a CV copies: every client organisation by kind, most recent work first."""
+    heading = "## Selected clients, grouped for a CV"
+    if kinds is None:
+        return [heading, "", f"`project_lists/{KINDS_FILE}` was not found, so the groups were not written.", ""]
+    names, latest = {}, {}
+    for p in projects:
+        year = max((int(y) for y in re.findall(r"\d{4}", p.years or "")), default=0)
+        for part in re.split(r"\s*/\s*", p.client):
+            key = client_key(part)
+            if key:
+                names.setdefault(key, part.strip())
+                latest[key] = max(latest.get(key, 0), year)
+    ordered = sorted(names, key=lambda k: (-latest[k], k))
+    lines = [
+        heading, "",
+        "Every organisation in the three tables above, by kind, with the most recent work first. "
+        "A joint client is listed under each of its organisations; individuals and Steve's own "
+        "organisation are left out. A CV for Steve copies its Selected clients section from here: "
+        "the groups and the names as they are, in this order unless the call gives a reason for "
+        "another, without the organisations that do not suit the call. A list for "
+        "Causal Map Ltd alone takes only names from the first table. The kind of each client is in "
+        f"`project_lists/{KINDS_FILE}`.",
+        "",
+    ]
+    for code, title in KIND_HEADINGS:
+        group = [names[k] for k in ordered if kinds.get(k) == code]
+        if group:
+            lines.append(f"- **{title}:** {'; '.join(group)}.")
+    lines.append("")
+    untyped = [names[k] for k in ordered if k not in kinds]
+    if untyped:
+        lines += [f"Not yet given a kind in `project_lists/{KINDS_FILE}`, so missing from the groups "
+                  f"({len(untyped)}): {'; '.join(untyped)}.", ""]
+        print(f"{KINDS_FILE}: {len(untyped)} client(s) without a kind: {'; '.join(untyped)}", file=sys.stderr)
+    unmatched = sorted(k for k in kinds if k not in names)
+    if unmatched:
+        print(f"{KINDS_FILE}: {len(unmatched)} row(s) match no client in the lists: {'; '.join(unmatched)}",
+              file=sys.stderr)
+    return lines
+
+
+def render_clients(promente, indep, cm, kinds=None):
     """JobCat's profiles/clients.md: one row per client within each bucket, newest first."""
     sections = [
         (cm, "Causal Map Ltd, 2019 on",
@@ -703,6 +811,9 @@ def render_clients(promente, indep, cm):
                   "| Client | Years | Projects | Most recent work |", "| --- | --- | --- | --- |"]
         lines += [f"| {esc(c)} | {span} | {n} | {esc(w)} |" for _, c, span, n, w in rows]
         lines.append("")
+    lines += ["Rows of `steve_powell_projects.csv` left out of the tables because their client column "
+              f"is empty or unusable: {', '.join(LEFT_OUT) if LEFT_OUT else 'none'}.", ""]
+    lines += render_client_groups(cm + indep + promente, kinds)
     return "\n".join(lines)
 
 
@@ -727,7 +838,10 @@ def main():
     cm = load_cm(cm_csv)
 
     promente = fuzzy_dedupe(dedupe(promente_a + promente_b))
-    indep = fuzzy_dedupe(dedupe(indep))
+    # The independent list has one source file, so two rows with similar titles there
+    # are two projects (two editions of a report, two phases of a study), never one
+    # project worded twice: only the exact-key check applies.
+    indep = dedupe(indep)
     cm = dedupe(cm)
 
     all_projects = promente + indep + cm
@@ -735,7 +849,9 @@ def main():
 
     if args.clients_out:
         clients_out = Path(args.clients_out)
-        clients_out.write_text(render_clients(promente, indep, cm), encoding="utf-8")
+        kinds_csv = src / KINDS_FILE
+        kinds = load_kinds(kinds_csv) if kinds_csv.exists() else None
+        clients_out.write_text(render_clients(promente, indep, cm, kinds), encoding="utf-8")
         print(f"Wrote {clients_out}", file=sys.stderr)
     if args.no_page:
         return
