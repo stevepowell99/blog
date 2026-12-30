@@ -468,24 +468,27 @@ def dedupe_key(client, work):
     return (client.lower(), w)
 
 
-# Ids of the rows of steve_powell_projects.csv that load_steve() leaves out because
-# their client column is empty or unusable. clients.md names them, so that a row
-# with a malformed client column is seen there and its project is not lost unnoticed.
+# Every row of a source file that a loader leaves out because its client or its
+# title is empty or unusable, as (file name, row). clients.md names them, so that a
+# row with a malformed column is seen there and its project is not lost unnoticed.
+# Rows left out on purpose (talks and in-house work, in load_cm) are not listed.
 LEFT_OUT = []
+
+
+def leave_out(path, row):
+    LEFT_OUT.append((Path(path).name, str(row)))
 
 
 def load_steve(path):
     promente, indep = [], []
     with open(path, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
+        for n, row in enumerate(csv.DictReader(f), start=2):
             typ = row.get("type", "")
             client_raw = row.get("client", "")
             client = "" if is_noise_client(client_raw) else canon_client(client_raw)
-            if not client:
-                LEFT_OUT.append(row.get("id") or "?")
-                continue
             work = clean_work(row.get("title", ""), client_raw, row.get("location", ""))
-            if len(work) < 4:
+            if not client or len(work) < 4:
+                leave_out(path, row.get("id") or f"row {n}")
                 continue
             years = year_str(row.get("start_year"), row.get("end_year"))
             url = extract_url(row.get("urls", ""), row.get("title", ""), row.get("raw_text", ""))
@@ -502,15 +505,16 @@ def load_promente_xlsx(path):
     ws = wb.active
     if ws is None:
         return out
-    for row in list(ws.iter_rows(values_only=True))[1:]:
+    for n, row in enumerate(ws.iter_rows(values_only=True), start=1):
         year, client_raw, title, location = row[2], row[4], row[5], row[7]
-        if is_noise_client(str(client_raw or "")):
-            continue
-        client = canon_client(str(client_raw or ""))
-        if not client:
-            continue
+        if n == 1 and not re.search(r"\d", str(year or "")):
+            continue  # a header row: its year column holds a label
+        if not client_raw and not title:
+            continue  # a blank row
+        client = "" if is_noise_client(str(client_raw or "")) else canon_client(str(client_raw or ""))
         work = clean_work(str(title or ""), str(client_raw or ""), str(location or ""))
-        if len(work) < 4:
+        if not client or len(work) < 4:
+            leave_out(path, f"row {n}")
             continue
         years = year_str(year, None)
         sectors, methods = assign_themes(f"{client} {work} {location or ''}")
@@ -526,12 +530,12 @@ def load_cm(path):
         "uk evaluation society webinars", "uk development studies association",
     }
     with open(path, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
+        for n, row in enumerate(csv.DictReader(f), start=2):
             client_raw = (row.get("client") or "").strip()
             title = (row.get("title") or "").strip()
             desc = (row.get("description") or "").strip()
             if not client_raw and not title:
-                continue
+                continue  # a blank row, or a row of notes about the file
             low = client_raw.lower()
             if low in ("internal",) or low in talk_clients:
                 continue  # in-house R&D, talks and training: not client work
@@ -545,6 +549,7 @@ def load_cm(path):
                 methods.append("causal mapping")
             client = canon_client(client_raw)
             if not client:
+                leave_out(path, f"row {n}")
                 continue
             out.append(Project(client, work, years, BUCKET_CM, sectors, methods,
                                extract_url(desc, title, row.get("urls", ""))))
@@ -779,12 +784,15 @@ def render_clients(promente, indep, cm, kinds=None):
          "Steve's own contracts, the IFRC Everyone Counts reports included. Attribute these to Steve, "
          "never to \"we\" or Causal Map Ltd."),
         (promente, "Steve Powell with proMENTE, before 2019",
-         "Attribute these to Steve, never to \"we\" or Causal Map Ltd."),
+         "Attribute these to Steve, never to \"we\" or Causal Map Ltd. These projects are read from two "
+         "files, the P rows of `steve_powell_projects.csv` and `promenteprojectsSteve.xlsx`, which are "
+         "matched by the wording of their titles. Where the two files word one project very differently "
+         "it is counted twice, so check a count from this table against the rows before a bid uses it."),
     ]
     lines = [
         "<!-- GENERATED FILE. Do not edit by hand. Rebuild with: python "
         "C:\\dev\\blog-pogol\\scripts\\build_project_list.py --no-page --clients-out profiles/clients.md\n"
-        "     (run_weekly.ps1 does this every Monday). Source: project_lists/. To change a client, "
+        "     (run_weekly.ps1 does this on every weekly scan). Source: project_lists/. To change a client, "
         "edit the source list and rebuild. -->",
         "",
         "# Clients",
@@ -811,8 +819,12 @@ def render_clients(promente, indep, cm, kinds=None):
                   "| Client | Years | Projects | Most recent work |", "| --- | --- | --- | --- |"]
         lines += [f"| {esc(c)} | {span} | {n} | {esc(w)} |" for _, c, span, n, w in rows]
         lines.append("")
-    lines += ["Rows of `steve_powell_projects.csv` left out of the tables because their client column "
-              f"is empty or unusable: {', '.join(LEFT_OUT) if LEFT_OUT else 'none'}.", ""]
+    left = defaultdict(list)
+    for file, row in LEFT_OUT:
+        left[file].append(row)
+    lines += ["Rows of the source files left out of the tables because their client or their title "
+              "is empty or unusable: "
+              + ("; ".join(f"`{file}` {', '.join(rows)}" for file, rows in left.items()) or "none") + ".", ""]
     lines += render_client_groups(cm + indep + promente, kinds)
     return "\n".join(lines)
 
@@ -837,6 +849,9 @@ def main():
     promente_b = load_promente_xlsx(xlsx)
     cm = load_cm(cm_csv)
 
+    # The proMENTE list is read from two files which share no key, so its rows are matched
+    # by the wording of their titles. That can miss a project the two files word very
+    # differently, and can join two rows of one file; clients.md says so above its table.
     promente = fuzzy_dedupe(dedupe(promente_a + promente_b))
     # The independent list has one source file, so two rows with similar titles there
     # are two projects (two editions of a report, two phases of a study), never one
